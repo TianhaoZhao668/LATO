@@ -23,6 +23,10 @@ By modeling the mesh as a Vertex Displacement Field (VDF) anchored on the surfac
 
 ## 🔥 News
 
+[2026-11-30] Flow Release:
+  - Pretrained flow model weights ($512^3$ generation)
+  - Flow inference scripts
+
 [2026-05-14] Initial Release:
   - Pretrained VAE model weights ($512^3$ reconstruction)
   - Inference scripts and examples
@@ -65,11 +69,12 @@ pip install flash_attn-2.6.3+cu118torch2.4cxx11abiFALSE-cp310-cp310-linux_x86_64
 
 ### Download Checkpoint
 
-Download the released LATO 512 VAE checkpoint from [Hugging Face](https://huggingface.co/YOUR_ORG/LATO) or:
+Download the released LATO 512 VAE and flow checkpoints from [Hugging Face](https://huggingface.co/udbbdh/LATO) or:
 
 ```bash
 hf download udbbdh/LATO \
   checkpoints/128to512/vae/vae_128to512.pt \
+  checkpoints/128to512/flow/flow_128to512.pt \
   --local-dir . 
 ```
 
@@ -82,6 +87,16 @@ python scripts/infer_vae_512.py \
   --checkpoint checkpoints/128to512/vae/vae_128to512.pt \
   --config configs/infer_vae_512.yaml \
   --output outputs
+```
+
+Generation with the flow model can be:
+```bash
+python scripts/infer_flow.py \
+  --mesh assert/sample/test.obj \
+  --config configs/infer_flow_512.yaml \
+  --vae-checkpoint checkpoints/128to512/vae/vae_128to512.pt \
+  --flow-checkpoint checkpoints/128to512/flow/flow_128to512.pt \
+  --output outputs/flow
 ```
 
 

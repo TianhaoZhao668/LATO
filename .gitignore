@@ -1,8 +1,8 @@
 # =============================================================================
 # LATO public release allow-list
 #
-# This repository is intended to publish only the 512-resolution VAE inference
-# path. Everything is ignored by default, then the files required by inference
+# This repository publishes the VAE and flow inference paths only.
+# Everything is ignored by default, then the files required by inference
 # are explicitly allowed below.
 # =============================================================================
 
@@ -26,17 +26,19 @@
 !/assert/sample/
 !/assert/sample/**
 
-# Public 512 VAE inference entry and config.
+# Public VAE / flow inference entries and configs.
 !/scripts/
 !/scripts/infer_vae_512.py
+!/scripts/infer_flow.py
 !/configs/
 !/configs/infer_vae_512.yaml
+!/configs/infer_flow_512.yaml
 
 # Shared root-level inference dependencies.
 !/vertex_encoder.py
 !/utils.py
 
-# LATO package code required by the 512 VAE inference path.
+# LATO package code (VAE + flow) required by inference.
 !/lato/
 !/lato/**
 
